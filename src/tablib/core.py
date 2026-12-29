@@ -192,7 +192,8 @@ class Dataset:
 
     def __setitem__(self, key, value):
         self._validate(value)
-        self._data[key] = Row(value)
+        tags = () if isinstance(key, slice) else self._data[key].tags
+        self._data[key] = Row(value, tags=tags)
 
     def __delitem__(self, key):
         if isinstance(key, str):

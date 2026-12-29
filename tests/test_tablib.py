@@ -289,6 +289,16 @@ class TablibTestCase(BaseTestCase):
         self.assertEqual(self.founders[1:3], [self.george, self.tom])
         self.assertEqual(self.founders[2:], [self.tom])
 
+    def test_row_replacement_preserves_tags(self):
+        data = tablib.Dataset(headers=['name'])
+        data.append(('Ada',), tags=['author', 'editor'])
+        data.append(('Grace',))
+
+        data[0] = ('Ada Lovelace',)
+
+        self.assertEqual(data.filter('author')[:], [('Ada Lovelace',)])
+        self.assertEqual(data.filter('editor')[:], [('Ada Lovelace',)])
+
     def test_row_slicing(self):
         """Verify Row slicing. Issue #184."""
 
