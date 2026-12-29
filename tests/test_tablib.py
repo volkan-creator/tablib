@@ -2044,6 +2044,18 @@ class DocTests(unittest.TestCase):
 
 
 class CliTests(BaseTestCase):
+    def test_cli_formats_data_without_changing_headers_or_source_rows(self):
+        data = tablib.Dataset(['Ada', 'Paris'], headers=['name', 'city'])
+        data.add_formatter('city', str.upper)
+        expected = tablib.Dataset(['Ada', 'PARIS'], headers=['name', 'city'])
+        self.assertEqual(data.export('cli'), expected.export('cli'))
+        self.assertEqual(data[0], ('Ada', 'Paris'))
+
+    def test_cli_formats_first_row_without_headers(self):
+        data = tablib.Dataset(['Paris'])
+        data.add_formatter(None, str.upper)
+        self.assertEqual(data.export('cli'), 'PARIS')
+
     def test_cli_export_github(self):
         self.assertEqual(
             '|---|---|---|\n| a | b | c |',

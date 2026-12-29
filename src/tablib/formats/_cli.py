@@ -17,7 +17,8 @@ class CLIFormat:
     @classmethod
     def export_set(cls, dataset, **kwargs):
         """Returns CLI representation of a Dataset."""
+        rows = dataset._package(dicts=False)
         if dataset.headers:
-            kwargs.setdefault('headers', dataset.headers)
+            kwargs.setdefault('headers', rows.pop(0))
         kwargs.setdefault('tablefmt', cls.DEFAULT_FMT)
-        return Tabulate(dataset, **kwargs)
+        return Tabulate(rows, **kwargs)
